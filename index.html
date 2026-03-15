@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tharun Study Room</title>
+    <link rel="stylesheet" href="a.css">
+</head>
+<body>
+    <div class="headcontainer">
+        <div class="headerbox">
+            <h1>THARUN STUDY ROOM</h1>
+        </div>
+    </div>
+
+    <div class="mainwrapper">
+        <div class="inputsection">
+            <input type="text" id="studentname" placeholder="Enter student's name" class="nameinput">
+            <input type="date" id="bookingdate" class="dateinput">
+            <select id="timeslot" class="selectinput">
+                <option value="9am11am">9:00am-11:00am</option>
+                <option value="11am1pm">11:00am-1:00pm</option>
+                <option value="1pm3pm">1:00pm-3:00pm</option>
+                <option value="3pm5pm">3:00pm-5:00pm</option>
+                <option value="7pm9pm">7:00pm-9:00pm</option>
+            </select>
+            <button id="searchbtn" class="searchbutton">search</button>
+        </div>
+
+        <div id="summaryboard"></div>
+
+        <div id="floorplan" class="floordisplay" style="display: none;">
+            <div id="groundfloorrooms" class="groundcolumn"></div>
+            <div id="firstfloorrooms" class="firstcolumn"></div>
+        </div>
+        <div id="bookingregister" class="registersection"></div>
+    </div>
+    
+
+
+    <script src="a.js"></script>
+</body>
+</html>

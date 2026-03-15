@@ -1,0 +1,110 @@
+body {
+    background-color: #a37a7a;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.headerbox {
+    background-color: #b08585;
+    padding: 15px 60px;
+    border-radius: 50px;
+    text-align: center;
+    color: #ffffff;
+    width: fit-content;
+    margin: 0 auto 30px auto;
+}
+
+.inputsection {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.nameinput, .dateinput, .selectinput {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #cccccc;
+    margin: 5px;
+}
+
+.searchbutton {
+    padding: 10px 20px;
+    background-color: #444444;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.floordisplay {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+}
+
+.groundcolumn, .firstcolumn {
+    background-color: #fff0db;
+    padding: 25px;
+    border-radius: 12px;
+    min-width: 320px;
+}
+
+.roombox {
+    border: 1px solid #dddddd;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #ffffff;
+}
+
+.tablesgrid {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.tableunit {
+    width: 45px;
+    height: 45px;
+    background-color: #000000;
+    cursor: pointer;
+    position: relative;
+}
+
+.tableunit.booked {
+    background-color: #ff4d4d;
+}
+
+.noticeboard {
+    background-color: #fdf5e6;
+    border: 2px solid #8b4513;
+    padding: 15px;
+    margin: 20px auto;
+    width: 280px;
+    text-align: center;
+}
+
+.tableunit.booked:hover::after {
+    content: "By: " attr(datastudent);
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333333;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.registersection {
+    margin-top: 40px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
