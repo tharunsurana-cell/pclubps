@@ -6,9 +6,25 @@ const searchbtn = document.getElementById('searchbtn');
 const floorplan = document.getElementById('floorplan');
 const dateinput = document.getElementById('bookingdate');
 
-const today= new Date().toISOString().split('T')[0];
+const today = new Date().toISOString().split('T')[0];
 dateinput.min = today; 
 dateinput.value = today;
+
+function cleanpastbookings() {
+    const todaydate = new Date().toISOString().split('T')[0];
+    const keysToRemove = [];
+
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('bookings')) {
+            const match = key.match(/\d{4}-\d{2}-\d{2}/);
+            if (match && match[0] < todaydate) {
+                keysToRemove.push(key);
+            }
+        }
+    }
+    keysToRemove.forEach(key => localStorage.removeItem(key));
+}
 
 searchbtn.addEventListener('click', () => {
     const namevalue = document.getElementById('studentname').value;
@@ -46,7 +62,6 @@ function roomcheck() {
 
 function createroom(roomname, tablelimit, currentbookings) {
     const roomcontainer = document.createElement('div');
-
     roomcontainer.className = 'roombox';
     roomcontainer.innerHTML = `<strong>Room ${roomname}</strong>`;
     
@@ -80,10 +95,27 @@ function getstoragekey() {
 
 function savebooking(id) {
     const sname = document.getElementById('studentname').value;
+    const selectedDate = dateinput.value;
+    const selectedSlot = document.getElementById('timeslot').value;
+    
+   
+    const now = new Date();
+    const todayDate = now.toISOString().split('T')[0];
+    const currentHour = now.getHours();
+
+    const slotEndTimes = {
+        "9am11am": 11, "11am1pm": 13, "1pm3pm": 15, "3pm5pm": 17, "7pm9pm": 21
+    };
+
+    if (selectedDate === todayDate && currentHour >= slotEndTimes[selectedSlot]) {
+        alert("This time slot has already passed today!");
+        return;
+    }
+
     const storagekey = getstoragekey();
     let data = JSON.parse(localStorage.getItem(storagekey)) || {};
 
-    if (confirm(`Confirm booking fo ${id} from ${sname}?`)) {
+    if (confirm(`Confirm booking for ${id} for ${sname}?`)) {
         data[id] = sname;
         localStorage.setItem(storagekey, JSON.stringify(data));
         roomcheck();
@@ -120,31 +152,25 @@ function updateregister() {
     const reg = document.getElementById('bookingregister');
     let html = `<h3>MASTER BOOKING REGISTER</h3>
                 <table>
-                    <tr>
-                        <th>Student Name</th>
-                        <th>Date</th>
-                        <th>Time Slot</th>
-                        <th>Table ID</th>
-                    </tr>`;
+                    <tr><th>Student</th><th>Date</th><th>Slot</th><th>Table</th></tr>`;
     let found = false;
 
     for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
         if (key && key.startsWith('bookings')) {
+            const data = JSON.parse(localStorage.getItem(key));
+            if (typeof data !== 'object' || data === null) continue; // Skip corrupted data
+
             found = true;
-            
-          
             const datematch = key.match(/\d{4}-\d{2}-\d{2}/);
             const displaydate = datematch ? datematch[0] : "Unknown";
-            const displaytime = key.split(displaydate)[1] || "All Day";
-            
-            const data = JSON.parse(localStorage.getItem(key));
+            const displaytime = key.split(displaydate)[1] || "";
             
             Object.keys(data).forEach(id => {
                 html += `<tr>
                             <td>${data[id]}</td>
                             <td>${displaydate}</td>
-                            <td>${displaytime.replace(/_/g, '')}</td>
+                            <td>${displaytime}</td>
                             <td>${id}</td>
                          </tr>`;
             });
@@ -153,26 +179,5 @@ function updateregister() {
     reg.innerHTML = found ? html + `</table>` : `<h3>REGISTER EMPTY</h3>`;
 }
 
-function cleanpastbookings() {
-    const todaydate = new Date().toISOString().split('T')[0];
 
-    for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key && key.startsWith('bookings')) {
-            const match = key.match(/\d{4}-\d{2}-\d{2}/);
-            
-            if (match) {
-                const saveddate = match[0];
-                if (saveddate < todaydate) {
-                    localStorage.setItem('lastcleaned', saveddate); 
-                    localStorage.removeItem(key);
-                    cleanpastbookings(); 
-                    return;
-                }
-            }
-        }
-    }
-}
-
-
-cleanpastbookings();
+cleanpastbookings();;
